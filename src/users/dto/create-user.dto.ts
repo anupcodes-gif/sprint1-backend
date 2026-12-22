@@ -1,0 +1,25 @@
+import { Transform } from 'class-transformer';
+import { IsEmail, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+
+const trim = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
+
+export class CreateUserDto {
+  @Transform(trim)
+  @IsString()
+  @MinLength(2)
+  @MaxLength(50)
+  name: string;
+
+  @Transform(trim)
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  @MinLength(8)
+  @MaxLength(64)
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d)/, {
+    message: 'password must contain at least one letter and one number',
+  })
+  password: string;
+}
